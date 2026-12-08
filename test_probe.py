@@ -18,6 +18,7 @@ for attempt in range(40):
         status, data = call('/health')
         break
     except urllib.error.URLError:
+    except (urllib.error.URLError,ConnectionError):
         time.sleep(.25)
 else:
     raise SystemExit('FAIL: service did not start')
